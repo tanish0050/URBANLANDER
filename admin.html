@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URBANLANDER Admin - Enquiries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #07131f;
+        --panel: #0d1d2d;
+        --panel-2: #11283a;
+        --primary: #f5b843;
+        --text: #edf6ff;
+        --muted: #adc1d8;
+        --border: rgba(255,255,255,0.09);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(180deg, #07131f 0%, #0a1724 100%);
+        color: var(--text);
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .header {
+        padding: 28px 0;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255,255,255,0.02);
+      }
+
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .header-link,
+      .header-logout {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 0.8rem 1.1rem;
+        border: 1px solid var(--border);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .header-link {
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+      }
+
+      .header-logout {
+        background: linear-gradient(135deg, #f5b843, #ffd77a);
+        color: #101827;
+        border: none;
+        cursor: pointer;
+      }
+
+      .header-link:hover,
+      .header-logout:hover {
+        transform: translateY(-1px);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+
+      .meta {
+        color: var(--muted);
+        margin-top: 0.5rem;
+      }
+
+      .admin-wrap {
+        padding: 30px 0 60px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .stat-card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.2rem;
+      }
+
+      .stat-card .label {
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .stat-card .value {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-top: 0.4rem;
+      }
+
+      .report-panel {
+        background: linear-gradient(180deg, rgba(245,184,67,0.08), rgba(17,40,58,0.95));
+        border: 1px solid rgba(245,184,67,0.24);
+        border-radius: 22px;
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      }
+
+      .report-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .report-header h2 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: end;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .field input,
+      .field select {
+        width: 100%;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
+        color: var(--text);
+        font: inherit;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 12px;
+        padding: 0.85rem 1.2rem;
+        font: inherit;
+        cursor: pointer;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #f5b843, #ffd77a);
+        color: #101827;
+        font-weight: 700;
+      }
+
+      .btn-ghost {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .mini-card {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.85rem 1rem;
+      }
+
+      .mini-card .label {
+        color: var(--muted);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .mini-card .value {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 0.35rem;
+      }
+
+      .table-wrap {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 1rem 1.1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: rgba(255,255,255,0.03);
+        color: var(--primary);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      tbody tr:hover {
+        background: rgba(255,255,255,0.02);
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.35rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(245,184,67,0.12);
+        color: #ffd77a;
+        border: 1px solid rgba(245,184,67,0.25);
+        font-size: 0.72rem;
+      }
+      .empty {
+        padding: 2rem;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 760px) {
+        .stats { grid-template-columns: 1fr; }
+        table { display: block; overflow-x: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header-row">
+          <h1>URBANLANDER Enquiries</h1>
+          <div class="header-actions">
+            <a class="header-link" href="/">Back to Home</a>
+            <button id="logoutBtn" class="header-logout" type="button">Log Out</button>
+          </div>
+        </div>
+        <div class="meta">Manage all incoming loan requests and quick enquiries</div>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <div class="container">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="label">Total Enquiries</div>
+            <div class="value" id="totalCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">This Week</div>
+            <div class="value" id="weekCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Latest</div>
+            <div class="value" id="latestLabel">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Filtered Customers</div>
+            <div class="value" id="filteredCount">0</div>
+          </div>
+        </div>
+
+        <div class="report-panel">
+          <div class="report-header">
+            <h2>Customer Report</h2>
+            <div class="btn-row">
+              <button id="downloadPdfBtn" class="btn btn-primary" type="button">Download PDF</button>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <div class="field">
+              <label for="reportType">Report Type</label>
+              <select id="reportType">
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+                <option value="range">Custom Range</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="startDate">From</label>
+              <input id="startDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="endDate">To</label>
+              <input id="endDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="rangePreset">Quick Range</label>
+              <select id="rangePreset">
+                <option value="all">All Time</option>
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="365">Last 365 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-card">
+              <div class="label">Selected Range</div>
+              <div class="value" id="rangeLabel">All Time</div>
+            </div>
+            <div class="mini-card">
+              <div class="label">Customers</div>
+              <div class="value" id="rangeCustomerCount">0</div>
+            </div>
+            <div class="mini-card">
+              <div class="label">Avg / Period</div>
+              <div class="value" id="avgPeriod">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Loan Type</th>
+                <th>Amount</th>
+                <th>Message</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="enquiryTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty" style="display:none;">No enquiries yet.</div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let allEnquiries = [];
+
+      document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+        try {
+          const response = await fetch('/api/admin/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+          });
+
+          if (response.ok) {
+            window.location.href = '/admin-login';
+            return;
+          }
+        } catch (error) {
+          console.error('Logout failed:', error);
+        }
+
+        window.location.href = '/';
+      });
+
+      function formatDateInput(dateValue) {
+        if (!dateValue) return '';
+        const date = new Date(dateValue);
+        if (Number.isNaN(date.getTime())) return '';
+        return date.toISOString().split('T')[0];
+      }
+
+      function getDateFromKey(value) {
+        return new Date(value + 'T00:00:00');
+      }
+
+      function getMonthLabel(date) {
+        return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(date);
+      }
+
+      function getYearLabel(date) {
+        return new Date(date).getFullYear();
+      }
+
+      function applyQuickRangePreset() {
+        const preset = document.getElementById('rangePreset').value;
+        const endDate = new Date();
+        let startDate = new Date();
+
+        if (preset === '30') startDate.setDate(endDate.getDate() - 30);
+        if (preset === '90') startDate.setDate(endDate.getDate() - 90);
+        if (preset === '365') startDate.setDate(endDate.getDate() - 365);
+        if (preset === 'all') {
+          document.getElementById('startDate').value = '';
+          document.getElementById('endDate').value = '';
+          return;
+        }
+
+        document.getElementById('startDate').value = formatDateInput(startDate);
+        document.getElementById('endDate').value = formatDateInput(endDate);
+      }
+
+      function filterRowsByDate(rows) {
+        const startValue = document.getElementById('startDate').value;
+        const endValue = document.getElementById('endDate').value;
+
+        if (!startValue && !endValue) return rows;
+
+        return rows.filter((row) => {
+          const createdAt = new Date(row.createdAt);
+          const startDate = startValue ? new Date(startValue + 'T00:00:00') : null;
+          const endDate = endValue ? new Date(endValue + 'T23:59:59') : null;
+
+          if (startDate && createdAt < startDate) return false;
+          if (endDate && createdAt > endDate) return false;
+          return true;
+        });
+      }
+
+      function getAggregatedData(rows) {
+        const reportType = document.getElementById('reportType').value;
+        const buckets = new Map();
+
+        rows.forEach((row) => {
+          const createdAt = row.createdAt ? new Date(row.createdAt) : null;
+          if (!createdAt || Number.isNaN(createdAt.getTime())) return;
+
+          let key = '';
+          if (reportType === 'yearly') {
+            key = createdAt.getFullYear().toString();
+          } else if (reportType === 'range') {
+            key = getMonthLabel(createdAt);
+          } else {
+            key = `${createdAt.getFullYear()}-${String(createdAt.getMonth() + 1).padStart(2, '0')}`;
+          }
+
+          buckets.set(key, (buckets.get(key) || 0) + 1);
+        });
+
+        return [...buckets.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => (a.label > b.label ? 1 : -1));
+      }
+
+      function updateReportSummary(rows) {
+        const reportType = document.getElementById('reportType').value;
+        const startValue = document.getElementById('startDate').value;
+        const endValue = document.getElementById('endDate').value;
+        const filteredTotal = rows.length;
+        const rangeLabel = document.getElementById('rangeLabel');
+        const rangeCustomerCount = document.getElementById('rangeCustomerCount');
+        const avgPeriod = document.getElementById('avgPeriod');
+        const filteredCount = document.getElementById('filteredCount');
+
+        const periodBuckets = getAggregatedData(rows);
+        const avg = periodBuckets.length ? Math.round(filteredTotal / periodBuckets.length) : 0;
+
+        if (!startValue && !endValue && reportType !== 'range') {
+          rangeLabel.textContent = reportType === 'yearly' ? 'Yearly Summary' : 'Monthly Summary';
+        } else if (startValue || endValue) {
+          rangeLabel.textContent = `${startValue || 'Start'} → ${endValue || 'Now'}`;
+        } else {
+          rangeLabel.textContent = 'All Time';
+        }
+
+        rangeCustomerCount.textContent = filteredTotal;
+        avgPeriod.textContent = avg;
+        filteredCount.textContent = filteredTotal;
+      }
+
+      function populateTable(rows) {
+        const body = document.getElementById('enquiryTableBody');
+        const emptyState = document.getElementById('emptyState');
+        body.innerHTML = '';
+
+        if (!rows.length) {
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+
+        rows.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="badge">#${item.id}</span></td>
+            <td>${item.name || '-'}</td>
+            <td>${item.phone || '-'}</td>
+            <td>${item.email || '-'}</td>
+            <td>${item.loanType || '-'}</td>
+            <td>${item.amount || '-'}</td>
+            <td>${item.message || '-'}</td>
+            <td>${new Date(item.createdAt).toLocaleString()}</td>
+          `;
+          body.appendChild(tr);
+        });
+      }
+
+      function renderReportSummary() {
+        const rows = filterRowsByDate(allEnquiries);
+        updateReportSummary(rows);
+      }
+
+      function exportPdf() {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            throw new Error('PDF library not loaded.');
+          }
+
+          const rows = filterRowsByDate(allEnquiries);
+          if (!rows.length) {
+            alert('No customer records found for the selected range.');
+            return;
+          }
+
+          const reportType = document.getElementById('reportType').value;
+          const startValue = document.getElementById('startDate').value || 'All';
+          const endValue = document.getElementById('endDate').value || 'Latest';
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
+          const margin = 40;
+
+          doc.setFillColor(9, 28, 41);
+          doc.rect(0, 0, pageWidth, 120, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(24);
+          doc.text('URBANLANDER REPORT', margin, 54);
+          doc.setFontSize(11);
+          doc.setFont('helvetica', 'normal');
+          doc.text(`Generated: ${new Date().toLocaleString()}`, margin, 80);
+
+          doc.setFillColor(245, 184, 67);
+          doc.roundedRect(margin, 132, pageWidth - margin * 2, 72, 12, 12, 'F');
+          doc.setTextColor(17, 24, 39);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.text('Range', margin + 18, 160);
+          doc.text('Type', margin + 180, 160);
+          doc.text('Customers', margin + 330, 160);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(11);
+          doc.text(`${startValue} to ${endValue}`, margin + 18, 178);
+          doc.text(`${reportType.toUpperCase()}`, margin + 180, 178);
+          doc.text(String(rows.length), margin + 330, 178);
+
+          let y = 236;
+          doc.setTextColor(17, 24, 39);
+
+          rows.forEach((row, index) => {
+            const itemHeight = 120;
+            if (y + itemHeight > pageHeight - 38) {
+              doc.addPage();
+              y = 48;
+            }
+
+            doc.setFillColor(247, 249, 251);
+            doc.roundedRect(margin, y, pageWidth - margin * 2, itemHeight, 10, 10, 'F');
+            doc.setDrawColor(214, 177, 83);
+            doc.setLineWidth(1.2);
+            doc.roundedRect(margin, y, pageWidth - margin * 2, itemHeight, 10, 10, 'S');
+            doc.setTextColor(17, 24, 39);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(14);
+            doc.text(`#${index + 1} • ${row.name || 'Customer'}`, margin + 18, y + 28);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+
+            const leftX = margin + 18;
+            const rightX = margin + 280;
+            const fieldLineGap = 18;
+
+            const customerFields = [
+              ['Phone', row.phone || '-'],
+              ['Email', row.email || '-'],
+              ['Loan Type', row.loanType || '-'],
+              ['Amount', row.amount || '-'],
+              ['Date', new Date(row.createdAt).toLocaleString()],
+            ];
+
+            customerFields.forEach(([label, value], i) => {
+              const valueText = doc.splitTextToSize(`${label}: ${value}`, 180);
+              doc.setFont('helvetica', 'bold');
+              doc.text(label + ':', leftX, y + 52 + i * fieldLineGap);
+              doc.setFont('helvetica', 'normal');
+              doc.text(valueText, leftX + 84, y + 52 + i * fieldLineGap);
+            });
+
+            const messageText = doc.splitTextToSize(`Message: ${row.message || 'No message provided.'}`, 250);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Message:', rightX, y + 52);
+            doc.setFont('helvetica', 'normal');
+            doc.text(messageText, rightX + 78, y + 52, { maxWidth: 180 });
+
+            y += itemHeight + 18;
+          });
+
+          doc.save('urbanlander-customer-report.pdf');
+        } catch (error) {
+          console.error(error);
+          alert('Unable to generate PDF. Please refresh and try again.');
+        }
+      }
+
+      async function loadEnquiries() {
+        try {
+          const response = await fetch('/api/enquiries');
+          const data = await response.json();
+
+          if (!data.success || !Array.isArray(data.enquiries)) {
+            throw new Error('Failed to load enquiries');
+          }
+
+          allEnquiries = data.enquiries;
+          const rows = data.enquiries;
+
+          const totalCount = document.getElementById('totalCount');
+          const weekCount = document.getElementById('weekCount');
+          const latestLabel = document.getElementById('latestLabel');
+
+          totalCount.textContent = rows.length;
+
+          const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+          weekCount.textContent = rows.filter((row) => new Date(row.createdAt).getTime() > oneWeekAgo).length;
+          latestLabel.textContent = rows.length ? new Date(rows[0].createdAt).toLocaleDateString() : '-';
+
+          populateTable(filterRowsByDate(rows));
+          renderReportSummary();
+        } catch (error) {
+          console.error(error);
+          document.getElementById('emptyState').style.display = 'block';
+        }
+      }
+
+      document.getElementById('reportType').addEventListener('change', renderReportSummary);
+      document.getElementById('startDate').addEventListener('change', renderReportSummary);
+      document.getElementById('endDate').addEventListener('change', renderReportSummary);
+      document.getElementById('rangePreset').addEventListener('change', () => {
+        applyQuickRangePreset();
+        renderReportSummary();
+      });
+      document.getElementById('downloadPdfBtn').addEventListener('click', exportPdf);
+
+      document.getElementById('reportType').value = 'monthly';
+      applyQuickRangePreset();
+      loadEnquiries();
+      setInterval(loadEnquiries, 8000);
+    </script>
+  </body>
+</html>

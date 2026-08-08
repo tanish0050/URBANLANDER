@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URBANLANDER Admin Login</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(180deg, #07131f, #0d1d2d);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+      .card {
+        width: min(460px, calc(100% - 2rem));
+        background: rgba(13, 29, 45, 0.9);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 30px 24px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      }
+      h2 { margin-top: 0; text-align: center; }
+      .tab-row { display: flex; gap: 10px; margin-bottom: 18px; }
+      .tab { flex: 1; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); text-align: center; cursor: pointer; }
+      .tab.active { background: linear-gradient(135deg, #f5b843, #ffd77a); color: #111827; font-weight: 700; }
+      label { display: block; margin: 12px 0 8px; color: #cfe0f5; }
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.04);
+        color: #fff;
+      }
+      button {
+        width: 100%;
+        margin-top: 18px;
+        border: none;
+        border-radius: 12px;
+        padding: 13px 16px;
+        background: linear-gradient(135deg, #f5b843, #ffd77a);
+        color: #111827;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .dashboard-link {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+        border: 1px solid rgba(245, 184, 67, 0.65);
+        border-radius: 12px;
+        padding: 13px 16px;
+        color: #f5b843;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      .small-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #f5b843;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      #otpSection { display: none; }
+      .message { min-height: 24px; margin-top: 14px; color: #dfefff; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Admin Login</h2>
+      <div class="tab-row">
+        <div class="tab active" data-mode="login">Login</div>
+        <div class="tab" data-mode="otp">Forgot Password</div>
+      </div>
+
+      <form id="loginForm">
+        <label for="email">Admin Email</label>
+        <input id="email" name="email" type="email" placeholder="Enter admin email" autocomplete="email" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" required />
+
+        <button type="submit">Login to Dashboard</button>
+        <a class="dashboard-link" href="/">Go to Dashboard</a>
+      </form>
+
+      <div id="otpSection">
+        <label for="otpEmail">Registered Email</label>
+        <input id="otpEmail" type="email" placeholder="Enter registered email" autocomplete="email" required />
+
+        <button id="requestOtpBtn" type="button">Send OTP</button>
+
+        <label for="otpCode">Enter OTP</label>
+        <input id="otpCode" type="text" placeholder="6-digit OTP" maxlength="6" />
+
+        <label for="newPassword">Set Password</label>
+        <input id="newPassword" type="password" placeholder="Enter new password" />
+
+        <button id="verifyOtpBtn" type="button">Verify OTP & Login</button>
+      </div>
+
+      <div class="message" id="messageBox"></div>
+    </div>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab');
+      const loginForm = document.getElementById('loginForm');
+      const otpSection = document.getElementById('otpSection');
+      const messageBox = document.getElementById('messageBox');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((item) => item.classList.toggle('active', item === tab));
+          const mode = tab.dataset.mode;
+          loginForm.style.display = mode === 'login' ? 'block' : 'none';
+          otpSection.style.display = mode === 'otp' ? 'block' : 'none';
+          messageBox.textContent = '';
+        });
+      });
+
+      loginForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        messageBox.textContent = 'Logging in...';
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+          const response = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+            credentials: 'include',
+          });
+
+          const text = await response.text();
+          let data = {};
+
+          try {
+            data = text ? JSON.parse(text) : {};
+          } catch (error) {
+            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+          }
+
+          if (!response.ok) {
+            throw new Error(data.message || 'Login failed');
+          }
+
+          messageBox.textContent = 'Login successful. Redirecting...';
+          window.location.href = '/admin';
+        } catch (error) {
+          messageBox.textContent = error.message || 'Login failed.';
+        }
+      });
+
+      document.getElementById('requestOtpBtn').addEventListener('click', async () => {
+        const email = document.getElementById('otpEmail').value.trim();
+        messageBox.textContent = 'Sending OTP...';
+
+        try {
+          const response = await fetch('/api/admin/request-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+
+          const text = await response.text();
+          let data = {};
+
+          try {
+            data = text ? JSON.parse(text) : {};
+          } catch (error) {
+            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+          }
+
+          if (!response.ok) {
+            throw new Error(data.message || 'OTP request failed');
+          }
+
+          if (data.demo) {
+            messageBox.textContent = data.message;
+            return;
+          }
+
+          messageBox.textContent = data.message || 'OTP has been sent to your email.';
+        } catch (error) {
+          messageBox.textContent = error.message || 'Unable to send OTP.';
+        }
+      });
+
+      document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
+        const email = document.getElementById('otpEmail').value.trim();
+        const otp = document.getElementById('otpCode').value.trim();
+        const password = document.getElementById('newPassword').value;
+
+        if (!otp) {
+          messageBox.textContent = 'Please enter the OTP received in your email.';
+          return;
+        }
+
+        messageBox.textContent = 'Verifying OTP...';
+
+        try {
+          const response = await fetch('/api/admin/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, otp, password }),
+            credentials: 'include',
+          });
+
+          const text = await response.text();
+          let data = {};
+
+          try {
+            data = text ? JSON.parse(text) : {};
+          } catch (error) {
+            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+          }
+
+          if (!response.ok) {
+            throw new Error(data.message || 'OTP verification failed');
+          }
+
+          messageBox.textContent = 'OTP verified. Redirecting to admin panel...';
+          window.location.href = '/admin';
+        } catch (error) {
+          messageBox.textContent = error.message || 'Verification failed.';
+        }
+      });
+    </script>
+  </body>
+</html>

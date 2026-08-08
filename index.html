@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URBANLANDER | Smart Loan Solutions</title>
+    <meta
+      name="description"
+      content="URBANLANDER offers personal loans, home loans, business loans, car loans, education loans, and more with fast approvals and expert support."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <div class="brand">
+          <span class="brand-mark">U</span>
+          <div>
+            <strong>URBANLANDER</strong>
+            <small>Finance Partner</small>
+          </div>
+        </div>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#loans">Loans</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="admin-link" href="/admin-login">Admin</a>
+          <a class="btn btn-primary" href="#contact">Apply Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Trusted Lending Partner</span>
+            <h1>Beyond Limits. Smarter Loan Solutions.</h1>
+            <p>
+              URBANLANDER helps individuals, families, and businesses secure the
+              right loan with transparent guidance, quick processing, and premium
+              support from start to finish.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Request a Call Back</a>
+              <a class="btn btn-secondary" href="mailto:info@urbanlander.com">Email Us</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>₹50L+</strong><span>Avg. monthly approvals</span></li>
+              <li><strong>48 hrs</strong><span>Fast processing</span></li>
+              <li><strong>100%</strong><span>Transparent support</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-card">
+            <div class="loan-form-card">
+              <div class="card-head">
+                <span>Quick Enquiry</span>
+                <strong>Get a Loan Match</strong>
+              </div>
+              <form class="enquiry-form" id="enquiryForm">
+                <div class="field-row two">
+                  <div class="field">
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required />
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" placeholder="Mobile number" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="loanType">Loan Type</label>
+                  <select id="loanType" name="loanType" required>
+                    <option value="">Select loan type</option>
+                    <option>Home Loan</option>
+                    <option>Personal Loan</option>
+                    <option>Business Loan</option>
+                    <option>Car Loan</option>
+                    <option>Education Loan</option>
+                    <option>Gold Loan</option>
+                    <option>Mortgage Loan</option>
+                    <option>Working Capital</option>
+                    <option>SME Loan</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="amount">Loan Amount</label>
+                  <input id="amount" name="amount" type="text" placeholder="₹ 5,00,000" required />
+                </div>
+
+                <div class="field">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="3" placeholder="Tell us about your requirement"></textarea>
+                </div>
+
+                <button class="btn btn-primary full" type="submit">Submit Enquiry</button>
+                <p class="form-status" id="enquiryStatus" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="container trust-list">
+          <div>1000+ satisfied clients</div>
+          <div>Best ROI options</div>
+          <div>Quick digital processing</div>
+          <div>Flexible EMIs</div>
+        </div>
+      </section>
+
+      <section class="section" id="loans">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Loan Categories</span>
+            <h2>All Types of Loans Under One Roof</h2>
+          </div>
+
+          <div class="loan-grid">
+            <article class="loan-card">
+              <div class="icon">🏠</div>
+              <h3>Home Loan</h3>
+              <p>Finance your dream home with flexible repayment and expert guidance.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">💳</div>
+              <h3>Personal Loan</h3>
+              <p>Quick funds for emergencies, travel, weddings, and life milestones.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">📈</div>
+              <h3>Business Loan</h3>
+              <p>Grow your venture with capital support for expansion and operations.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">🚗</div>
+              <h3>Car Loan</h3>
+              <p>Drive away with affordable financing and competitive rates.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">🎓</div>
+              <h3>Education Loan</h3>
+              <p>Turn academic dreams into reality with structured repayment plans.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">💰</div>
+              <h3>Gold Loan</h3>
+              <p>Unlock fast liquidity with secure and hassle-free gold financing.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">🏢</div>
+              <h3>Mortgage Loan</h3>
+              <p>Access funding against property with reliable, long-term options.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">🏭</div>
+              <h3>Working Capital</h3>
+              <p>Keep your business running smoothly with timely working capital.</p>
+            </article>
+            <article class="loan-card">
+              <div class="icon">🏬</div>
+              <h3>SME Loan</h3>
+              <p>Support your small business growth with smart financing solutions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="why-us">
+        <div class="container split">
+          <div>
+            <span class="eyebrow">Why choose us</span>
+            <h2>Premium service with personalized lending advice.</h2>
+            <ul class="feature-list">
+              <li>Fast application review and quick approval support</li>
+              <li>Flexible financing for salaried and self-employed clients</li>
+              <li>Transparent terms with no hidden surprises</li>
+              <li>Dedicated guidance throughout the loan journey</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <div class="mini-card">
+              <strong>1.5k+</strong>
+              <span>Successful loan disbursals</span>
+            </div>
+            <div class="mini-card">
+              <strong>4.9/5</strong>
+              <span>Client satisfaction rating</span>
+            </div>
+            <div class="mini-card">
+              <strong>24/7</strong>
+              <span>Support and enquiry response</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Easy process</span>
+            <h2>How it works</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-box">
+              <span>01</span>
+              <h3>Share your need</h3>
+              <p>Tell us about your loan requirement, amount, and timeline.</p>
+            </div>
+            <div class="step-box">
+              <span>02</span>
+              <h3>Get matched</h3>
+              <p>Our team identifies the most suitable loan option for your profile.</p>
+            </div>
+            <div class="step-box">
+              <span>03</span>
+              <h3>Document support</h3>
+              <p>We guide you through the required paperwork and verification.</p>
+            </div>
+            <div class="step-box">
+              <span>04</span>
+              <h3>Approval & disbursal</h3>
+              <p>Final approval and quick funding support from experienced advisors.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="container cta-box">
+          <div>
+            <span class="eyebrow light">Need funds today?</span>
+            <h2>Let’s find the right loan for you.</h2>
+          </div>
+          <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
+        </div>
+      </section>
+
+      <section class="section faq-section">
+        <div class="container">
+          <div class="section-heading narrow">
+            <span class="eyebrow">FAQ</span>
+            <h2>Questions people ask</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4>Who can apply for a loan?</h4>
+              <p>Anyone with stable income, valid documents, and a good repayment profile can apply.</p>
+            </div>
+            <div class="faq-item">
+              <h4>How fast is the process?</h4>
+              <p>Most enquiries receive guidance within hours and approvals depending on the lender and paperwork.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Do you support businesses?</h4>
+              <p>Yes, we guide both individuals and businesses toward the most suitable lending solutions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand footer-brand">
+            <span class="brand-mark">U</span>
+            <div>
+              <strong>URBANLANDER</strong>
+              <small>Finance Partner</small>
+            </div>
+          </div>
+          <p>Empowering dreams through smarter loan decisions and trusted financial support.</p>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Email: info@urbanlander.com</li>
+            <li>Phone: +91 9899691569</li>
+            <li>Available: Mon-Sat, 9:30 AM - 7:30 PM</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Quick enquiry</h4>
+          <form class="footer-form" id="footerForm">
+            <input type="text" id="footerName" placeholder="Your name" required />
+            <input type="email" id="footerEmail" placeholder="Your email" required />
+            <input type="tel" id="footerPhone" placeholder="Your mobile number" required />
+            <textarea id="footerMessage" rows="3" placeholder="Write your requirement"></textarea>
+            <button class="btn btn-primary full" type="submit">Send Request</button>
+          </form>
+          <div class="admin-footer-link">
+            <a href="/admin-login">Admin Login</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="container">© 2026 URBANLANDER. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <div class="enquiry-modal" id="enquiryModal" aria-hidden="true">
+      <div class="enquiry-modal__backdrop" data-close-modal></div>
+      <section class="enquiry-modal__card" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+        <button class="enquiry-modal__close" type="button" aria-label="Close" data-close-modal>&times;</button>
+        <div class="enquiry-modal__icon" aria-label="URBANLANDER logo"><span>U</span></div>
+        <span class="enquiry-modal__eyebrow">URBANLANDER</span>
+        <h3 id="enquiryModalTitle">Enquiry submitted!</h3>
+        <p id="enquiryModalMessage">Thank you for reaching out. Our loan advisor will contact you shortly.</p>
+        <button class="btn btn-primary enquiry-modal__button" type="button" data-close-modal>Done</button>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
