@@ -144,7 +144,7 @@
           try {
             data = text ? JSON.parse(text) : {};
           } catch (error) {
-            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+            throw new Error('Server returned an unexpected response (HTTP ' + response.status + '). Redeploy the latest Render version, then try again.');
           }
 
           if (!response.ok) {
@@ -175,7 +175,7 @@
           try {
             data = text ? JSON.parse(text) : {};
           } catch (error) {
-            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+            throw new Error('Server returned an unexpected response (HTTP ' + response.status + '). Redeploy the latest Render version, then try again.');
           }
 
           if (!response.ok) {
@@ -219,7 +219,7 @@
           try {
             data = text ? JSON.parse(text) : {};
           } catch (error) {
-            throw new Error('Server returned an unexpected response. Please refresh and try again.');
+            throw new Error('Server returned an unexpected response (HTTP ' + response.status + '). Redeploy the latest Render version, then try again.');
           }
 
           if (!response.ok) {

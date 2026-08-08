@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
 const DB_PATH = path.join(__dirname, 'enquiries.db');
 const DATABASE_URL = process.env.DATABASE_URL || '';
 const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'info@urbanlander.com';
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const API_KEY = process.env.API_KEY || process.env.OPENAI_API_KEY;
 const OTP_STORE = new Map();
@@ -422,9 +423,9 @@ app.post('/api/admin/login', async (req, res) => {
 });
 
 app.post('/api/admin/request-otp', async (req, res) => {
-  const { email } = req.body || {};
+  const email = String(req.body?.email || '').trim().toLowerCase();
 
-  if (!email || email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+  if (!ADMIN_EMAIL || !email || email !== ADMIN_EMAIL) {
     return res.status(400).json({ success: false, message: 'Only the registered admin email is allowed.' });
   }
 
@@ -450,8 +451,9 @@ app.post('/api/admin/request-otp', async (req, res) => {
 });
 
 app.post('/api/admin/verify-otp', (req, res) => {
-  const { email, otp, password } = req.body || {};
-  const record = OTP_STORE.get(email?.toLowerCase());
+  const { otp, password } = req.body || {};
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const record = OTP_STORE.get(email);
 
   if (!record || record.otp !== otp) {
     return res.status(400).json({ success: false, message: 'Invalid OTP.' });
@@ -459,7 +461,7 @@ app.post('/api/admin/verify-otp', (req, res) => {
 
   const now = Date.now();
   if (now - record.createdAt > 5 * 60 * 1000) {
-    OTP_STORE.delete(email?.toLowerCase());
+    OTP_STORE.delete(email);
     return res.status(400).json({ success: false, message: 'OTP expired.' });
   }
 
@@ -469,7 +471,7 @@ app.post('/api/admin/verify-otp', (req, res) => {
 
   const token = createAdminToken();
   ADMIN_SESSION_TOKENS.set(token, email.toLowerCase());
-  OTP_STORE.delete(email.toLowerCase());
+  OTP_STORE.delete(email);
 
   res.setHeader('Set-Cookie', `adminSession=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax`);
   return res.json({ success: true, message: 'OTP verified. Login successful.' });
@@ -575,6 +577,16 @@ app.get('/api/enquiries', requireAdminAuth, async (req, res) => {
     console.error('Read error:', error);
     return res.status(500).json({ success: false, message: 'Failed to fetch enquiries.' });
   }
+});
+
+app.use((error, req, res, next) => {
+  console.error('Unhandled request error:', error);
+
+  if (req.path.startsWith('/api/')) {
+    return res.status(500).json({ success: false, message: 'Server error. Check the Render logs for details.' });
+  }
+
+  return next(error);
 });
 
 if (require.main === module) {
